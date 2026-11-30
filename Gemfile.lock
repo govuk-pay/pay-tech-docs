@@ -375,7 +375,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  govuk_tech_docs (= 6.6.0.3)
+  govuk_tech_docs (~> 6.6.0)
   haml (~> 6.0)
   html-proofer
 
