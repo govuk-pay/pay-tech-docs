@@ -84,7 +84,6 @@ ignore '*.test.js'
 # ensure all of the directories required for the common analytics code exists at
 # build time
 after_configuration do
-  FileUtils.mkdir_p 'node_modules/@govuk-pay/pay-js-commons/lib/analytics/dist'
   FileUtils.mkdir_p 'node_modules/govuk-frontend/govuk/components/button'
   FileUtils.touch 'node_modules/govuk-frontend/govuk/components/button/_button.scss'
 end
