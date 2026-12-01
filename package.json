@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "govuk-frontend": "^3.14.0"
+    "govuk-frontend": "^6.6.0"
   },
   "scripts": {
     "test": "jest",

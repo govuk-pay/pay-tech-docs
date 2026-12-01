@@ -1,12 +1,13 @@
 // component should only be shown if JS is available, so hide by default 
+@import 'govuk';
 
 .pay-cookie-banner {
   display: none;
 }
 
 .pay-cookie-banner__wrapper {
-  padding-top: 15px;
-  padding-bottom: 15px;
+  @include govuk-responsive-padding(4, 'top');
+  @include govuk-responsive-padding(5, 'bottom');
 }
 
 .pay-cookie-banner__buttons {
@@ -28,27 +29,25 @@
 .pay-cookie-banner__button {
   display: inline-block;
   flex: 1 0;
-  padding-left: 60px;
-  padding-right: 60px;
-  margin-bottom: 10px;
-  margin-right: 20px;
+  padding-left: govuk-spacing(9);
+  padding-right: govuk-spacing(9);
+  margin-bottom: govuk-spacing(2);
+  margin-right: govuk-spacing(4);
 }
 
 @media (min-width: 40.0625em) {
   .pay-cookie-banner__button {
     flex: 0 0 150px;
-    padding-left: 10px;
-    padding-right: 10px;
-    margin-bottom: 5px;
+    padding-left: govuk-spacing(2);
+    padding-right: govuk-spacing(2);
+    margin-bottom: govuk-spacing(1);
   }
 }
 
 .pay-cookie-banner__link {
   font-family: "GDS Transport", Arial, sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  font-size: 1rem;
-  line-height: 1.25;
+  @include govuk-font(19);
   line-height: 1;
   display: block;
   width: 100%;
@@ -59,14 +58,14 @@
   .pay-cookie-banner__link {
     display: inline;
     width: auto;
-    margin-left: 30px;
+    margin-left: govuk-spacing(6);
   }
 }
 
 .pay-cookie-banner__confirmation {
   display: none;
   position: relative;
-  padding: 20px 0;
+  padding: govuk-spacing(4) 0;
 }
 
 /* This element is focused using JavaScript so that it's being read out by screen readers
@@ -89,7 +88,7 @@ or this reason we don't want to show the default outline or emphasise it visuall
 }
 
 .pay-cookie-banner__confirmation-message {
-  margin-right: 20px;
+  margin-right: govuk-spacing(4);
 }
 
 @media (min-width: 48.0625em) {
@@ -101,24 +100,22 @@ or this reason we don't want to show the default outline or emphasise it visuall
 .pay-cookie-banner__hide-button {
   font-family: "GDS Transport", Arial, sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  font-size: 1rem;
-  line-height: 1.25;
+  @include govuk-font(19);
   color: #1d70b8;
   outline: 0;
   border: 0;
   background: none;
   text-decoration: underline;
-  padding: 0;
-  margin-top: 10px;
-  right: 15px;
+  padding: govuk-spacing(0);
+  margin-top: govuk-spacing(2);
+  right: govuk-spacing(3);
   cursor: pointer;
 }
 
-@media (min-width: 40.0625em) {
+@media (min-width: 48.0625rem) {
   .pay-cookie-banner__hide-button {
-    font-size: 19px;
-    font-size: 1.1875rem;
-    line-height: 1.3157894737;
+    margin-top: govuk-spacing(0);
+    position: absolute;
+    right: 20px;
   }
 }
