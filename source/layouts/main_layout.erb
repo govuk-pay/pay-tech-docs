@@ -6,7 +6,9 @@
   <%= multi_page_table_of_contents(sitemap.resources, current_page, config, html, include_child_resources: true) %>
 <% end %>
 
-<%= partial 'partials/cookie_banner' %>
+<% content_for :head do %>
+  <%= partial 'partials/cookie_banner' %>
+<% end %>
   
 <% wrap_layout :core do %>
   
