@@ -4,8 +4,8 @@
  */
 
 describe("Cookies", () => {
-  const cookieName = "testCookie_1"
-  const cookieValue = "cookieValue_1"
+  const cookieName = "govuk_pay_cookie_policy"
+  const cookieValue = true
 
   function clearCookies() {
     document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=example.io`

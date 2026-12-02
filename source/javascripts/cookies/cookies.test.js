@@ -4,17 +4,18 @@
  */
 
 describe("Cookies", () => {
+  const allowed_cookie_name = "govuk_pay_cookie_policy"
   const testCookieValues = [
     {
-      cookieName: "testCookie_1",
-      cookieValue: "cookieValue_1"
+      cookieName: allowed_cookie_name,
+      cookieValue: true
     },
     {
-      cookieName: "testCookie_2",
-      cookieValue: "cookieValue_2"
+      cookieName: "testCookie",
+      cookieValue: "cookieValue"
     },
     {
-      cookieName: "testCookie;3",
+      cookieName: allowed_cookie_name,
       cookieValue: "cookieValue;3"
     }
   ]
@@ -44,17 +45,17 @@ describe("Cookies", () => {
 
     it("should return the cookie when it matches the name", () => {
       window.GovUkPay.Cookies.setCookies(cookieName, cookieValue)
-      expect(window.GovUkPay.Cookies.getCookies(cookieName)).toEqual(cookieValue)
+      expect(window.GovUkPay.Cookies.getCookies(cookieName)).toEqual(`${cookieValue}`)
     })
   })
 
   describe("setCookies", () => {
-    const cookieName = testCookieValues[1].cookieName
-    const cookieValue = testCookieValues[1].cookieValue
+    const cookieName = testCookieValues[0].cookieName
+    const cookieValue = testCookieValues[0].cookieValue
 
-    it("should encode the cookie name", () => {
-      window.GovUkPay.Cookies.setCookies(testCookieValues[2].cookieName, cookieValue)
-      expect(document.cookie).toEqual(`${encodeURIComponent(testCookieValues[2].cookieName)}=${cookieValue}`)
+    it("should not allow a cookie to be set if doesn't match the allowed name", () => {
+      window.GovUkPay.Cookies.setCookies(testCookieValues[1].cookieName, cookieValue)
+      expect(document.cookie).toEqual('')
     })
 
     it("should encode the cookie value", () => {
@@ -65,6 +66,14 @@ describe("Cookies", () => {
     it("should set the cookie", () => {
       window.GovUkPay.Cookies.setCookies(cookieName, cookieValue)
       expect(document.cookie).toEqual(`${cookieName}=${cookieValue}`)
+    })
+
+    it("should update the cookie", () => {
+      window.GovUkPay.Cookies.setCookies(cookieName, cookieValue)
+      expect(document.cookie).toEqual(`${cookieName}=${cookieValue}`)
+      
+      window.GovUkPay.Cookies.setCookies(cookieName, "false")
+      expect(document.cookie).toEqual(`${cookieName}=false`)
     })
 
     it("should set the cookie value to null", () => {

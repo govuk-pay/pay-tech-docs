@@ -1,6 +1,7 @@
 window.GovUkPay = window.GovUkPay || {}
 
 window.GovUkPay.Cookies = (function () {
+  const allowed_cookie_name = 'govuk_pay_cookie_policy';
 
   function getCookieDomain() {
     var PROD_HOSTNAME = 'payments.service.gov.uk';
@@ -11,24 +12,27 @@ window.GovUkPay.Cookies = (function () {
   }
 
   function setCookies(cookieName, cookieValue, options) {
-    const encodedCookieName = cookieName ? encodeURIComponent(cookieName) : cookieName
-    const encodedCookieValue = cookieValue ? encodeURIComponent(cookieValue) : cookieValue
+    if (cookieName === allowed_cookie_name) {
+      const encodedCookieName = cookieName ? encodeURIComponent(cookieName) : cookieName
+      const encodedCookieValue = cookieValue ? encodeURIComponent(cookieValue) : cookieValue
 
-    let cookieString = `${encodedCookieName}=${encodedCookieValue}; path=/; domain=${getCookieDomain()}`
+      let cookieString = `${encodedCookieName}=${encodedCookieValue}; path=/; domain=${getCookieDomain()}`
 
-    if (options && options.expires) {
-      const currentDate = new Date()
-      currentDate.setTime(currentDate.getTime() + (options.expires * 24 * 60 * 60 * 1000))
+      if (options && options.expires) {
+        const currentDate = new Date()
+        currentDate.setTime(currentDate.getTime() + (options.expires * 24 * 60 * 60 * 1000))
 
-      cookieString = cookieString + '; expires=' + currentDate.toUTCString()
-    }
+        cookieString = cookieString + '; expires=' + currentDate.toUTCString()
+      }
 
-    if (document.location.protocol === 'https:') {
-      cookieString = cookieString + '; Secure'
-    }
+      if (document.location.protocol === 'https:') {
+        cookieString = cookieString + '; Secure'
+      }
 
-    document.cookie = cookieString
-    return cookieString
+      document.cookie = cookieString
+      return cookieString
+    } 
+    return null
   }
 
   function getCookies(cookieName) {
